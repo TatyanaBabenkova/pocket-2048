@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru" data-theme="paper">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf4e9">
+  <meta name="description" content="Карманная 2048. Складывайте плитки, выбирайте оформление и побивайте свой рекорд.">
+  <title>2048 — карманная головоломка</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <button id="home-button" class="brand" aria-label="На стартовую страницу" disabled>
+        <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>Карманная игра</span>
+      </button>
+      <button id="theme-button" class="theme-button" aria-haspopup="dialog">
+        <span class="swatches" aria-hidden="true"><i></i><i></i><i></i></span>Менять стиль
+      </button>
+    </header>
+
+    <section id="cover" class="cover" aria-labelledby="cover-title">
+      <div class="cover-heading">
+        <h1 id="cover-title">2048</h1>
+        <p>Сдвигайте плитки одним движением. Соединяйте одинаковые числа, пока не&nbsp;соберёте 2048.</p>
+      </div>
+      <div class="demo-wrap">
+        <button id="demo" class="demo" aria-label="Попробовать сложить две плитки">
+          <span class="diagram" aria-hidden="true">
+            <span class="diagram-path"></span>
+            <span id="demo-a" class="tile demo-a" data-value="2">2</span>
+            <span id="demo-b" class="tile demo-b" data-value="2">2</span>
+            <span id="demo-result" class="tile demo-result" data-value="4">4</span>
+          </span>
+          <span class="demo-caption"><span aria-hidden="true">↻</span> Попробовать сложение</span>
+        </button>
+      </div>
+      <div class="cover-action">
+        <button id="start" class="primary">Начать игру</button>
+        <p id="cover-record" class="small" hidden></p>
+      </div>
+    </section>
+
+    <section id="game" class="game" aria-labelledby="game-title" hidden>
+      <div class="game-heading"><h1 id="game-title">2048</h1></div>
+      <div class="stats" aria-live="off">
+        <div><span>Счёт</span><strong id="score">0</strong></div>
+        <div><span>Рекорд</span><strong id="best">0</strong></div>
+      </div>
+      <div id="board" class="board" tabindex="0" role="group" aria-label="Игровое поле, четыре на четыре. Ходите стрелками или свайпом."></div>
+      <div class="game-tools">
+        <button id="restart" class="quiet-action"><span aria-hidden="true">↻</span> Новая игра</button>
+        <button id="help" class="quiet-action">Как играть?</button>
+      </div>
+    </section>
+  </main>
+  <dialog id="chooser" aria-labelledby="chooser-title">
+    <div class="dialog-top"><h2 id="chooser-title">Стиль игры</h2><button class="close" aria-label="Закрыть" data-close>×</button></div>
+    <div id="theme-list" class="theme-list"></div>
+  </dialog>
+  <dialog id="notice" aria-labelledby="notice-title" aria-describedby="notice-text">
+    <h2 id="notice-title"></h2><p id="notice-text"></p>
+    <div id="notice-actions" class="notice-actions"></div>
+  </dialog>
+  <span id="live" class="sr-only" role="status" aria-live="polite"></span>
+</body>
+</html>
