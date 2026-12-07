@@ -65,6 +65,7 @@
     });
     button.className = 'theme-option';
     button.dataset.key = key;
+    button.setAttribute('aria-label', theme.name);
     button.append(sample, theme.name);
     button.addEventListener('click', () => {
       applyTheme(key);
